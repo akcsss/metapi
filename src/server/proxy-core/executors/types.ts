@@ -12,6 +12,7 @@ import { Readable } from 'node:stream';
 import type { ReadableStream as NodeReadableStream } from 'node:stream/web';
 import { combineRequestSignal, throwIfRequestTerminated } from '../logicalRequestLifecycle.js';
 import {
+  Headers,
   Response,
   fetch,
   type RequestInit as UndiciRequestInit,
