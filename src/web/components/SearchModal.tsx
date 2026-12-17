@@ -13,6 +13,7 @@ interface SiteResult {
 }
 
 interface AccountResult {
+  isOauth?: boolean;
   id: number;
   username: string | null;
   status?: string | null;
@@ -205,7 +206,7 @@ export default function SearchModal({ open, onClose }: { open: boolean; onClose:
                 <button
                   key={a.id}
                   className="search-result-item"
-                  onClick={() => goTo(buildAccountFocusPath(a.id, {
+                  onClick={() => goTo(a.isOauth ? `/oauth?focusAccountId=${a.id}` : buildAccountFocusPath(a.id, {
                     openRebind: a.status === 'expired',
                     segment: a.segment,
                   }))}
